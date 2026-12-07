@@ -52,8 +52,6 @@ Open `http://localhost:3000` in your browser.
 
 ## License
 
-## License
-
 **Copyright © 2026 Arif Kılıç. All Rights Reserved.**
 
 The source code, user interface design, and software components of **BiteGrind** are proprietary and protected by copyright law. Copying, modifying, distributing, or reselling the software or its source code without explicit written permission is prohibited.
