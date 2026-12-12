@@ -41,6 +41,7 @@ export interface TranslationSchema {
       electron: string;
     };
     offlineNotice: string;
+    updatePrompt: string;
     installApp: string;
     iosInstallHint: string;
     legalBadge: string;

@@ -53,17 +53,19 @@ export default defineConfig(() => {
           bundledAssets.sort();
 
           const hash = crypto.createHash('sha256');
-          for (const asset of bundledAssets) {
-            hash.update(asset);
-          }
-          const indexPath = path.join(distDir, 'index.html');
-          if (fs.existsSync(indexPath)) {
-            hash.update(fs.readFileSync(indexPath));
-          }
-          const themeInitPath = path.join(distDir, 'theme-init.js');
-          if (fs.existsSync(themeInitPath)) {
-            hash.update(fs.readFileSync(themeInitPath));
-          }
+          const hashFiles = (dir: string) => {
+            if (!fs.existsSync(dir)) return;
+            for (const entry of fs.readdirSync(dir, {withFileTypes: true})) {
+              const full = path.join(dir, entry.name);
+              if (entry.isDirectory()) {
+                hashFiles(full);
+              } else if (entry.isFile() && full !== swPath && !entry.name.endsWith('.map')) {
+                hash.update(path.relative(distDir, full).split(path.sep).join('/'));
+                hash.update(fs.readFileSync(full));
+              }
+            }
+          };
+          hashFiles(distDir);
           const buildId = hash.digest('hex').slice(0, 10);
 
           let swSource = fs.readFileSync(swPath, 'utf8');

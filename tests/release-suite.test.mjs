@@ -697,6 +697,12 @@ test('Release fixes: touch resize hit target, transformed masks/weight maps, sav
   assert.match(presets, /if \(!saveUserPresets\(next\)\)/);
 
   const main = readRepoFile('src/main.tsx');
-  assert.match(main, /installing\.postMessage\(\{ type: 'SKIP_WAITING' \}\)/);
-  assert.match(main, /controllerchange/);
+  assert.doesNotMatch(main, /window\.confirm\(/);
+  const pwa = readRepoFile('src/hooks/usePWAInstall.ts');
+  assert.match(pwa, /registration\.waiting/);
+  assert.match(pwa, /worker\.postMessage\(\{ type: 'SKIP_WAITING' \}\)/);
+  assert.match(pwa, /window\.confirm\(updatePromptRef\.current\)/);
+
+  const workspace = readRepoFile('src/hooks/useMediaWorkspace.ts');
+  assert.match(workspace, /const saved = await adapter\.saveBlob\(blob, safeFilename\);\s*if \(!saved\) return;/);
 });

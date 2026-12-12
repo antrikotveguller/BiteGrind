@@ -1216,7 +1216,8 @@ export function useMediaWorkspace(options?: UseMediaWorkspaceOptions) {
       if (!blob) {
         throw new Error('Encode failed');
       }
-      await adapter.saveBlob(blob, safeFilename);
+      const saved = await adapter.saveBlob(blob, safeFilename);
+      if (!saved) return;
       if (wasExportClamped) {
         setWarningMessage(t.viewport.exportClampedNotice);
       }

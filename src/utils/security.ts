@@ -6,7 +6,7 @@ export const MAX_USER_PRESETS = 50;
 
 export const MAX_IMAGE_SAFE_DIM = 4096;
 export const MAX_IMAGE_HARD_DIM = 16384;
-export const MAX_IMAGE_HARD_PIXELS = 8192 * 8192;
+export const MAX_IMAGE_HARD_PIXELS = 4096 * 4096;
 
 export type FileValidationErrorCode =
   | 'empty-file'

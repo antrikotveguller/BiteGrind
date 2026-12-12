@@ -1,6 +1,6 @@
 [package]
 name = "bitegrind"
-version = "0.1.0"
+version = "0.1.1"
 description = "BiteGrind 2D Photo & Dither Studio"
 authors = ["Arif Kilic"]
 edition = "2021"

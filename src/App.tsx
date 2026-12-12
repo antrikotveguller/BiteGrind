@@ -18,7 +18,7 @@ import { ThemeProvider } from './themes/ThemeContext';
 
 function WorkbenchShell() {
   const { t } = useI18n();
-  const pwa = usePWAInstall();
+  const pwa = usePWAInstall(t.footer.updatePrompt);
   const workspaceBoundsRef = useRef<HTMLDivElement | null>(null);
   const [gameDevModal, setGameDevModal] = useState<{ open: boolean; tab: GameDevTab }>({
     open: false,

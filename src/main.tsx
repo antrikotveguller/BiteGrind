@@ -1,7 +1,6 @@
 import {createRoot} from 'react-dom/client';
 import App from './App.tsx';
 import './index.css';
-import { canRegisterServiceWorker } from './utils/platform';
 
 createRoot(document.getElementById('root')!).render(<App />);
 
@@ -21,32 +20,3 @@ if (typeof document !== 'undefined' && 'fonts' in document && typeof document.fo
   ]);
 }
 
-if (canRegisterServiceWorker()) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js', { scope: './' }).then((registration) => {
-      let reloadAfterUpdate = false;
-
-      registration.addEventListener('updatefound', () => {
-        const installing = registration.installing;
-        if (!installing) return;
-
-        installing.addEventListener('statechange', () => {
-          if (
-            installing.state === 'installed' &&
-            navigator.serviceWorker.controller &&
-            window.confirm('BiteGrind için yeni bir sürüm hazır. Şimdi yenilemek ister misiniz? Kaydedilmemiş çalışmalarınızı önce kaydedin.')
-          ) {
-            reloadAfterUpdate = true;
-            installing.postMessage({ type: 'SKIP_WAITING' });
-          }
-        });
-      });
-
-      navigator.serviceWorker.addEventListener('controllerchange', () => {
-        if (reloadAfterUpdate) window.location.reload();
-      });
-    }).catch(() => {
-      // Service worker registration failure should never interrupt runtime execution
-    });
-  });
-}
