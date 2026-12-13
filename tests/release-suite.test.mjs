@@ -143,4 +143,22 @@ test('Manifest, Service Worker, storage keys, and Vite base are isolated for sub
   assert.ok(!presetsSrc.includes('sessionStorage.clear()'));
 });
 
+test('GitHub Actions workflows do not target deprecated Node 20 action majors', () => {
+  const pagesYml = readUtf8('.github/workflows/deploy-pages.yml');
+  const desktopYml = readUtf8('.github/workflows/build-desktop.yml');
+  for (const [name, yml] of [
+    ['deploy-pages.yml', pagesYml],
+    ['build-desktop.yml', desktopYml],
+  ]) {
+    assert.ok(!yml.includes('actions/checkout@v4'), `${name} still uses actions/checkout@v4`);
+    assert.ok(!yml.includes('actions/setup-node@v4'), `${name} still uses actions/setup-node@v4`);
+    assert.ok(!yml.includes('actions/configure-pages@v5'), `${name} still uses actions/configure-pages@v5`);
+    assert.ok(!yml.includes('actions/upload-pages-artifact@v3'), `${name} still uses actions/upload-pages-artifact@v3`);
+    assert.ok(!yml.includes('actions/deploy-pages@v4'), `${name} still uses actions/deploy-pages@v4`);
+    assert.ok(!yml.includes('actions/upload-artifact@v4'), `${name} still uses actions/upload-artifact@v4`);
+    assert.ok(!yml.includes('softprops/action-gh-release@v2'), `${name} still uses softprops/action-gh-release@v2`);
+  }
+});
+
+
 
